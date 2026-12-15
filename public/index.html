@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c8102e"><title>ORIGIN POS</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="brand"><span class="mark">O</span><div><b>ORIGIN POS</b><small>POINT OF SALE</small></div></div><div id="connection" class="pill">Memeriksa server…</div></header>
+<main>
+<section class="heading"><div><p class="eyebrow">RETAIL MANAGEMENT SYSTEM</p><h1>Dashboard Kasir</h1><p class="muted">Ringkasan penjualan dan transaksi toko.</p></div><button class="primary" onclick="loadAll()">↻ Perbarui</button></section>
+<section class="stats">
+<article class="stat"><span>Penjualan hari ini</span><strong id="sales">Rp0</strong></article>
+<article class="stat"><span>Transaksi hari ini</span><strong id="count">0</strong></article>
+<article class="stat"><span>Stok menipis (≤ 5)</span><strong id="low">0</strong></article>
+</section>
+<nav class="tabs"><button class="tab active" data-tab="cashier">Kasir</button><button class="tab" data-tab="products">Produk</button><button class="tab" data-tab="history">Transaksi</button></nav>
+<section id="cashier" class="panel active">
+<div class="section-title"><div><h2>Kasir</h2><p class="muted">Pilih produk untuk memasukkannya ke keranjang.</p></div></div>
+<div class="cash-layout">
+<div><input id="search" class="search" placeholder="Cari nama, SKU, atau scan barcode…" oninput="renderProducts()"><div id="productGrid" class="product-grid"></div></div>
+<aside class="cart"><h3>Keranjang</h3><div id="cartItems" class="cart-items"><p class="muted">Belum ada barang.</p></div><div class="total"><span>Total</span><b id="total">Rp0</b></div>
+<label>Metode pembayaran<select id="method"><option value="TUNAI">Tunai</option><option value="QRIS">QRIS</option><option value="TRANSFER">Transfer</option><option value="KARTU">Kartu</option></select></label>
+<label>Jumlah dibayar<input id="paid" type="number" min="0" inputmode="numeric" placeholder="Masukkan nominal"></label>
+<button class="primary full" onclick="checkout()">Proses pembayaran</button><p class="hint">QRIS, transfer, dan kartu dicatat sebagai metode pembayaran. Integrasi payment gateway belum diaktifkan.</p></aside>
+</div>
+</section>
+<section id="products" class="panel"><div class="section-title"><div><h2>Master Produk</h2><p class="muted">Tambahkan produk untuk dijual.</p></div></div>
+<form id="productForm" class="product-form">
+<label>SKU<input name="sku" required placeholder="SKU004"></label><label>Barcode<input name="barcode" placeholder="Opsional"></label><label>Nama produk<input name="name" required></label><label>Kategori<input name="category" value="Umum"></label><label>Harga jual<input name="price" type="number" min="0" required></label><label>Stok awal<input name="stock" type="number" min="0" value="0" required></label><button class="primary">Simpan produk</button>
+</form><div class="table-wrap"><table><thead><tr><th>SKU</th><th>Produk</th><th>Harga</th><th>Stok</th></tr></thead><tbody id="productRows"></tbody></table></div></section>
+<section id="history" class="panel"><h2>Transaksi Terakhir</h2><div class="table-wrap"><table><thead><tr><th>No. Struk</th><th>Tanggal</th><th>Pembayaran</th><th>Total</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
+<div id="toast" role="status"></div>
+</main><footer>ORIGIN POS · Versi awal 1.0</footer><script src="/app.js"></script>
+</body></html>
